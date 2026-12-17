@@ -279,8 +279,12 @@ body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg)
 /* ── Print Layer ── */
 #print-layer { display: none; }
 @media print {
-  body > *:not(#print-layer) { display: none !important; }
-  #print-layer { display: block; }
+  body > *:not(#sci-sheet-overlay) { display: none !important; }
+  #print-layer { display: none !important; }
+  /* The worksheet overlay is what gets printed: release it from fixed, scrolling layout */
+  #sci-sheet-overlay { display: block !important; position: static !important; height: auto !important; overflow: visible !important; }
+  #sci-sheet-overlay > div { overflow: visible !important; height: auto !important; }
+  #sci-sheet-overlay .print-toolbar { display: none !important; }
 }
 </style>
 </head>
